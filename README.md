@@ -1,1 +1,1 @@
-# lyzyn-landing-page
+# Lyzyn-landing-page
