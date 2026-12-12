@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lyzyn — Look 2.4" Taller Without Anyone Knowing</title>
+<style>
+  :root{
+    --ink:#111;
+    --muted:#5f5f5f;
+    --line:#e5e5e5;
+    --soft:#f7f6f3;
+    --accent:#111;
+    --sale:#b3261e;
+    --gold:#c8a24a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+    color:var(--ink);line-height:1.6;background:#fff;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{text-decoration:none;color:inherit;}
+  img,svg{display:block;max-width:100%;}
+
+  /* ANNOUNCEMENT */
+  .announce{
+    background:var(--ink);color:#fff;text-align:center;
+    font-size:.8rem;letter-spacing:.4px;padding:9px 16px;
+  }
+
+  /* MINIMAL HEADER — no nav links, no distraction */
+  header{
+    position:sticky;top:0;z-index:60;background:#fff;
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:1100px;margin:0 auto;padding:14px 5%;
+  }
+  .logo{font-size:1.3rem;font-weight:800;letter-spacing:3px;}
+  .nav-right{display:flex;align-items:center;gap:18px;font-size:.85rem;color:var(--muted);}
+  .nav-right a:hover{color:var(--ink);}
+
+  /* HERO */
+  .hero{
+    max-width:1100px;margin:0 auto;padding:50px 5% 60px;
+    display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;
+  }
+  .hero-img{
+    background:var(--soft);border-radius:10px;aspect-ratio:1/1;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .hero-img svg{width:75%;}
+  .hero-copy .eyebrow{
+    display:inline-block;font-size:.75rem;font-weight:700;
+    letter-spacing:1px;text-transform:uppercase;color:var(--gold);
+    border:1px solid var(--gold);padding:5px 12px;border-radius:50px;
+    margin-bottom:18px;
+  }
+  .hero-copy h1{
+    font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;
+    line-height:1.15;letter-spacing:-1px;margin-bottom:18px;
+  }
+  .hero-copy h1 em{font-style:normal;color:var(--gold);}
+  .hero-copy .sub{
+    font-size:1.05rem;color:var(--muted);margin-bottom:26px;max-width:460px;
+  }
+  .hero-copy .offer{
+    display:flex;align-items:baseline;gap:10px;margin-bottom:22px;
+  }
+  .offer .now{font-size:1.8rem;font-weight:800;}
+  .offer .was{font-size:1rem;color:var(--muted);text-decoration:line-through;}
+  .offer .save{
+    font-size:.72rem;background:#fdecec;color:var(--sale);
+    padding:3px 8px;border-radius:4px;font-weight:700;
+  }
+  .cta-btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:16px 40px;border-radius:6px;font-weight:700;font-size:1rem;
+    letter-spacing:.5px;cursor:pointer;border:none;transition:.2s;
+  }
+  .cta-btn:hover{opacity:.88;transform:translateY(-1px);}
+  .cta-note{
+    display:flex;gap:16px;flex-wrap:wrap;font-size:.78rem;
+    color:var(--muted);margin-top:14px;
+  }
+  .cta-note span::before{content:"✓ ";color:var(--gold);font-weight:700;}
+
+  /* SOCIAL PROOF STRIP */
+  .proof-strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--soft);
+  }
+  .proof-inner{
+    max-width:1100px;margin:0 auto;padding:20px 5%;
+    display:flex;justify-content:center;gap:50px;flex-wrap:wrap;
+    font-size:.85rem;text-align:center;
+  }
+  .proof-inner .stars{color:var(--gold);letter-spacing:1px;}
+
+  /* SECTION BASE */
+  .section{max-width:1000px;margin:0 auto;padding:70px 5%;}
+  .section h2{
+    font-size:clamp(1.5rem,3vw,2rem);font-weight:800;
+    letter-spacing:-.5px;margin-bottom:14px;
+  }
+  .section .lead{color:var(--muted);margin-bottom:36px;max-width:620px;font-size:1rem;}
+  .center{text-align:center;}
+  .center .lead{margin-left:auto;margin-right:auto;}
+
+  /* PROBLEM */
+  .problem{background:#fff;}
+  .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .problem-item{
+    padding:24px;border:1px solid var(--line);border-radius:8px;
+    font-size:.95rem;color:var(--muted);
+  }
+  .problem-item strong{color:var(--ink);display:block;margin-bottom:6px;font-size:1rem;}
+
+  /* SOLUTION / FEATURES */
+  .solution{background:var(--soft);}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .feat{
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:26px;
+  }
+  .feat h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;}
+  .feat p{font-size:.9rem;color:var(--muted);}
+
+  /* BEFORE / AFTER VISUAL */
+  .compare{
+    display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;
+  }
+  .compare .box{
+    text-align:center;border:1px solid var(--line);border-radius:8px;
+    padding:20px;background:#fff;
+  }
+  .compare .box .label{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:12px;}
+  .compare .box .val{font-size:1.4rem;font-weight:800;}
+
+  /* REVIEWS */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .review{
+    border:1px solid var(--line);border-radius:8px;padding:22px;background:#fff;
+  }
+  .review .stars{color:var(--gold);font-size:.9rem;margin-bottom:10px;}
+  .review p{font-size:.9rem;margin-bottom:14px;}
+  .review .who{font-size:.78rem;color:var(--muted);}
+  .review .who b{color:var(--ink);}
+  .verified{color:#2e7d32;font-size:.72rem;font-weight:600;}
+
+  /* OFFER BOX */
+  .offer-box{
+    background:#111;color:#fff;border-radius:14px;padding:48px 5%;
+    text-align:center;max-width:800px;margin:0 auto;
+  }
+  .offer-box h2{color:#fff;margin-bottom:10px;}
+  .offer-box p{color:#bbb;margin-bottom:26px;}
+  .offer-box .price-row{
+    display:flex;justify-content:center;align-items:baseline;gap:14px;margin-bottom:26px;
+  }
+  .offer-box .now{font-size:2.2rem;font-weight:800;}
+  .offer-box .was{font-size:1.1rem;color:#888;text-decoration:line-through;}
+  .offer-box .save{background:var(--gold);color:#111;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:4px;}
+  .offer-box .cta-btn{background:#fff;color:#111;}
+  .offer-box .cta-note{color:#bbb;justify-content:center;}
+  .offer-box .cta-note span::before{color:var(--gold);}
+
+  /* GUARANTEE */
+  .guarantee{
+    display:flex;gap:20px;align-items:center;max-width:800px;margin:40px auto 0;
+    border:1px solid var(--line);border-radius:10px;padding:24px;background:#fff;
+  }
+  .guarantee .badge{
+    flex-shrink:0;width:60px;height:60px;border-radius:50%;
+    background:var(--soft);display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;
+  }
+  .guarantee h3{font-size:1rem;margin-bottom:4px;}
+  .guarantee p{font-size:.86rem;color:var(--muted);}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--line);padding:18px 0;}
+  .faq-item summary{
+    font-weight:600;font-size:.95rem;cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+";font-size:1.3rem;color:var(--muted);}
+  .faq-item[open] summary::after{content:"−";}
+  .faq-item p{font-size:.9rem;color:var(--muted);margin-top:10px;max-width:680px;}
+
+  /* FINAL CTA */
+  .final{
+    background:var(--soft);text-align:center;padding:80px 5%;
+  }
+  .final h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:12px;}
+  .final p{color:var(--muted);margin-bottom:28px;max-width:520px;margin-left:auto;margin-right:auto;}
+
+  /* FOOTER */
+  footer{
+    border-top:1px solid var(--line);padding:30px 5%;
+    font-size:.8rem;color:var(--muted);text-align:center;
+  }
+  footer .logo{color:var(--ink);margin-bottom:8px;}
+  footer p{max-width:600px;margin:0 auto;}
+
+  /* STICKY MOBILE BAR */
+  .sticky-bar{
+    display:none;position:fixed;bottom:0;left:0;right:0;z-index:70;
+    background:#fff;border-top:1px solid var(--line);
+    padding:12px 5%;align-items:center;justify-content:space-between;gap:12px;
+    box-shadow:0 -4px 20px rgba(0,0,0,.06);
+  }
+  .sticky-bar .p{font-weight:800;font-size:1.05rem;}
+  .sticky-bar .p small{font-weight:400;color:var(--muted);text-decoration:line-through;font-size:.8rem;margin-left:6px;}
+  .sticky-bar .cta-btn{padding:12px 24px;font-size:.9rem;}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:30px;padding:30px 5% 40px;}
+    .problem-grid,.features,.reviews,.compare{grid-template-columns:1fr;}
+    .section{padding:50px 5%;}
+    .proof-inner{gap:24px;}
+    .guarantee{flex-direction:column;text-align:center;}
+    .sticky-bar{display:flex;}
+    body{padding-bottom:70px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">Free worldwide shipping on orders over $120 · 30-day money-back guarantee</div>
+
+<header>
+  <div class="nav">
+    <div class="logo">LYZYN</div>
+    <div class="nav-right">
+      <a href="#">Reviews</a>
+      <a href="#">FAQ</a>
+      <a href="#offer" style="color:var(--ink);font-weight:600;">Buy Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img">
+    <!-- Replace with real product photo -->
+    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 220 Q40 170 90 160 L190 140 Q240 130 290 150 L360 180 Q380 190 380 210 L380 220 Z" fill="#2b2b2b"/>
+      <path d="M40 220 L380 220 L380 230 Q380 240 365 240 L55 240 Q40 240 40 230 Z" fill="#1a1a1a"/>
+      <path d="M90 160 Q130 150 190 140" stroke="#c8a24a" stroke-width="2" fill="none"/>
+      <circle cx="130" cy="185" r="4" fill="#c8a24a"/>
+      <circle cx="170" cy="178" r="4" fill="#c8a24a"/>
+      <circle cx="210" cy="172" r="4" fill="#c8a24a"/>
+      <text x="210" y="205" text-anchor="middle" fill="#999" font-size="11" font-family="sans-serif">PRODUCT PHOTO</text>
+    </svg>
+  </div>
+  <div class="hero-copy">
+    <span class="eyebrow">#1 Height-Enhancing Dress Shoe</span>
+    <h1>Look <em>2.4 inches taller</em> — without anyone knowing.</h1>
+    <p class="sub">The Orlando Oxford gives you 6cm of hidden elevation inside a classic full-grain leather shoe. Same silhouette. Same comfort. Bigger presence.</p>
+    <div class="offer">
+      <span class="now">$149</span>
+      <span class="was">$189</span>
+      <span class="save">SAVE 21%</span>
+    </div>
+    <a href="#offer" class="cta-btn">SHOP THE ORLANDO →</a>
+    <div class="cta-note">
+      <span>Free US shipping</span>
+      <span>30-day returns</span>
+      <span>Ships in 24h</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof-strip">
+  <div class="proof-inner">
+    <div><span class="stars">★★★★☆</span><br>3.7 / 5 · Trustpilot</div>
+    <div><strong>50,000+</strong><br>Happy customers</div>
+    <div><strong>6cm</strong><br>Hidden elevation</div>
+    <div><strong>Full-grain</strong><br>Italian leather</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section problem">
+  <h2 class="center">Tired of looking shorter than you actually are?</h2>
+  <p class="lead center">Elevator shoes look fake. Platforms feel bulky. Inserts slip and squeak. You want height — not a giveaway.</p>
+  <div class="problem-grid">
+    <div class="problem-item"><strong>❌ Visible platforms</strong>Chunky soles that scream "I'm wearing lifts."</div>
+    <div class="problem-item"><strong>❌ Uncomfortable inserts</strong>Heel slip, arch pain, and squeaky insoles.</div>
+    <div class="problem-item"><strong>❌ Cheap leather</strong>Peeling uppers that look worse every month.</div>
+    <div class="problem-item"><strong>❌ Looks unnatural</strong>Ankle instability and an obvious gait change.</div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section solution">
+  <h2>The Orlando Oxford fixes all four.</h2>
+  <p class="lead">Real elevation, engineered inside a shoe that looks like it came from a normal menswear store.</p>
+  <div class="features">
+    <div class="feat">
+      <h3>6cm hidden lift</h3>
+      <p>Built into the midsole — not a removable insert. Walk normally. No visible platform.</p>
+    </div>
+    <div class="feat">
+      <h3>Full-grain leather</h3>
+      <p>Durable, breathable, hand-finished welt. Ages well instead of peeling.</p>
+    </div>
+    <div class="feat">
+      <h3>Memory-foam insole</h3>
+      <p>All-day cushioning under the lift. Removable for extra room.</p>
+    </div>
+    <div class="feat">
+      <h3>Natural gait</h3>
+      <p>Weight distributed across the foot so you don't walk like you're on stilts.</p>
+    </div>
+    <div class="feat">
+      <h3>True-to-size fit</h3>
+      <p>Standard US sizing. Between sizes? Size up.</p>
+    </div>
+    <div class="feat">
+      <h3>Rubber outsole</h3>
+      <p>Shock-absorbing, slip-resistant, quiet on hard floors.</p>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div class="box">
+      <div style="font-size:2rem;">📏</div>
+      <div class="val">5'9"</div>
+      <div class="label">Without Lyzyn</div>
+    </div>
+    <div class="box">
+      <div style="font-size:2rem;">📏</div>
+      <div class="val">5'11.4"</div>
+      <div class="label">With Lyzyn</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section">
+  <h2 class="center">What customers say</h2>
+  <p class="lead center">Real reviews from verified buyers. We don't edit or filter them.</p>
+  <div class="reviews">
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>"The leather quality is genuinely good and the lift is subtle — nobody noticed. Now my go-to for client meetings."</p>
+      <div class="who"><b>James R.</b> <span class="verified">✓ Verified Buyer</span><br>Size 9 · Orlando, FL</div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★☆</div>
+      <p>"Comfortable for about 6 hours, then the arch support gets noticeable. Sizing was accurate. Shipping took longer than expected."</p>
+      <div class="who"><b>Daniel K.</b> <span class="verified">✓ Verified Buyer</span><br>Size 10 · Austin, TX</div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★☆</div>
+      <p>"Bought these for my wedding. Nobody could tell I was wearing lifts — my photos look completely different."</p>
+      <div class="who"><b>Priya M.</b> <span class="verified">✓ Verified Buyer</span><br>Size 8 · London, UK</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="section" id="offer">
+  <div class="offer-box">
+    <h2>Get the Orlando Oxford</h2>
+    <p>Limited stock. Free US shipping. 30-day money-back guarantee.</p>
+    <div class="price-row">
+      <span class="now">$149</span>
+      <span class="was">$189</span>
+      <span class="save">SAVE 21%</span>
+    </div>
+    <a href="#" class="cta-btn" style="display:inline-block;">ADD TO CART →</a>
+    <div class="cta-note" style="margin-top:18px;">
+      <span>Free US shipping</span>
+      <span>30-day returns</span>
+      <span>Secure checkout</span>
+    </div>
+  </div>
+
+  <div class="guarantee">
+    <div class="badge">🛡️</div>
+    <div>
+      <h3>30-Day Money-Back Guarantee</h3>
+      <p>Wear them for 30 days. If you don't love them, send them back — unworn or worn, original box or not. We'll refund you in full.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="padding-top:0;">
+  <h2 class="center">Questions?</h2>
+  <div style="margin-top:30px;max-width:800px;margin-left:auto;margin-right:auto;">
+    <details class="faq-item">
+      <summary>How much height do these actually add?</summary>
+      <p>6cm (about 2.4 inches) of hidden elevation built into the insole. The exterior looks like a standard Oxford — no visible platform.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do they run true to size?</summary>
+      <p>Yes — standard US men's sizing. If you're between sizes, size up. The memory-foam insole compresses slightly after a few wears.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are they comfortable for all-day wear?</summary>
+      <p>Most customers wear them 8–10 hours comfortably. The memory-foam insole and rubber outsole are designed for long days on your feet.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I return them if they don't fit?</summary>
+      <p>Yes. 30-day returns, free for US orders. Shoes must be in resellable condition (unworn or lightly worn indoors).</p>
+    </details>
+    <details class="faq-item">
+      <summary>Where do you ship from?</summary>
+      <p>Orlando, Florida. US orders arrive in 3–5 business days. International shipping available at checkout.</p>
+    </details>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <h2>Stand taller. Starting today.</h2>
+  <p>Join 50,000+ customers who upgraded their presence with Lyzyn.</p>
+  <a href="#offer" class="cta-btn">SHOP THE ORLANDO →</a>
+</section>
+
+<footer>
+  <div class="logo">LYZYN</div>
+  <p>Premium height-enhancing footwear. Orlando, FL, USA. © 2026 Lyzyn. All rights reserved.</p>
+</footer>
+
+<!-- STICKY MOBILE BAR -->
+<div class="sticky-bar">
+  <div class="p">$149 <small>$189</small></div>
+  <a href="#offer" class="cta-btn">ADD TO CART</a>
+</div>
+
+</body>
+</html>
